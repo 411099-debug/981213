@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>翻頁單字卡</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>翻頁單字卡</h1>
+    </header>
+    <main>
+      <div class="controls">
+        <button id="prev">上一個</button>
+        <button id="next">下一個</button>
+      </div>
+
+      <div class="card-container">
+        <div class="card" id="card" tabindex="0">
+          <div class="face front" id="front">
+            <div class="word" id="word">Word</div>
+            <div class="hint">點擊翻面 / 按空白鍵</div>
+          </div>
+          <div class="face back" id="back">
+            <div class="meaning" id="meaning"></div>
+            <div class="pos" id="pos"></div>
+            <div class="example" id="example"></div>
+            <div class="root" id="root"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="app.js" defer></script>
+</body>
+</html>
