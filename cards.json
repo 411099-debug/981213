@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "word": "abate",
+    "pos": "v.",
+    "meaning": "(使)減輕、減少",
+    "example": "The storm suddenly abated and the skies cleared.",
+    "root": "來自拉丁語 ab- (away) + -ate (使...) → 減弱"
+  },
+  {
+    "id": 2,
+    "word": "brevity",
+    "pos": "n.",
+    "meaning": "簡短、簡潔",
+    "example": "Brevity is the soul of wit.",
+    "root": "來自拉丁語 brevis (短)"
+  },
+  {
+    "id": 3,
+    "word": "elucidate",
+    "pos": "v.",
+    "meaning": "闡明、說明清楚",
+    "example": "The professor elucidated the complex theory with simple diagrams.",
+    "root": "e- (out) + lucid (清楚) → 使清楚"
+  }
+]

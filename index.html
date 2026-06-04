@@ -9,30 +9,163 @@
 <body>
   <div class="app">
     <header>
-      <h1>翻頁單字卡</h1>
+      <div class="header-row">
+        <h1>翻頁單字卡</h1>
+        <a class="admin-link" href="admin.html">管理頁面</a>
+      </div>
     </header>
     <main>
       <div class="controls">
         <button id="prev">上一個</button>
         <button id="next">下一個</button>
       </div>
+            <div class="min-h-screen flex items-center justify-center p-6">
+              <div class="w-full max-w-3xl bg-white rounded-lg shadow-lg p-8">
+                <h1 class="text-2xl font-semibold mb-4">聯絡與公司資訊表單</h1>
 
-      <div class="card-container">
-        <div class="card" id="card" tabindex="0">
-          <div class="face front" id="front">
-            <div class="word" id="word">Word</div>
-            <div class="hint">點擊翻面 / 按空白鍵</div>
-          </div>
-          <div class="face back" id="back">
-            <div class="meaning" id="meaning"></div>
-            <div class="pos" id="pos"></div>
-            <div class="example" id="example"></div>
-            <div class="root" id="root"></div>
-          </div>
-        </div>
-      </div>
-    </main>
-  </div>
-  <script src="app.js" defer></script>
-</body>
-</html>
+                <p class="text-sm text-gray-500 mb-6">請填寫下列資料，或使用 <span class="font-medium">郵遞區號</span> 自動帶入地址範例。</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm font-medium mb-1">姓名</label>
+                    <input id="name" class="w-full border rounded px-3 py-2" placeholder="王小明">
+                  </div>
+
+                  <div>
+                    <label class="block text-sm font-medium mb-1">電話</label>
+                    <input id="phone" class="w-full border rounded px-3 py-2" placeholder="09xx-xxx-xxx">
+                  </div>
+
+                  <div>
+                    <label class="block text-sm font-medium mb-1">身分證字號</label>
+                    <input id="idno" class="w-full border rounded px-3 py-2" placeholder="A123456789">
+                  </div>
+
+                  <div>
+                    <label class="block text-sm font-medium mb-1">公司名稱</label>
+                    <input id="company" class="w-full border rounded px-3 py-2" placeholder="例如：示例有限公司">
+                  </div>
+
+                  <div>
+                    <label class="block text-sm font-medium mb-1">公司統一編號</label>
+                    <input id="companyTax" class="w-full border rounded px-3 py-2" placeholder="12345678">
+                  </div>
+
+                  <div>
+                    <label class="block text-sm font-medium mb-1">郵遞區號</label>
+                    <div class="flex gap-2">
+                      <input id="postal" class="w-32 border rounded px-3 py-2" placeholder="100">
+                      <select id="country" class="border rounded px-2 py-2">
+                        <option value="TW" selected>TW</option>
+                        <option value="US">US</option>
+                        <option value="JP">JP</option>
+                        <option value="DE">DE</option>
+                      </select>
+                      <button id="autoFillBtn" class="bg-blue-600 text-white px-3 py-2 rounded">自動帶入</button>
+                    </div>
+                    <p class="text-xs text-gray-400 mt-1">範例使用 <a class="underline" href="https://www.zippopotam.us/" target="_blank">Zippopotam.us</a> API，請視需要調整為在地 API。</p>
+                  </div>
+
+                  <div class="md:col-span-2">
+                    <label class="block text-sm font-medium mb-1">地址</label>
+                    <input id="address" class="w-full border rounded px-3 py-2" placeholder="例如：台北市中正區忠孝西路...">
+                  </div>
+                </div>
+
+                <div class="mt-6 flex items-center justify-between gap-4">
+                  <div class="flex-1">
+                    <label class="block text-sm font-medium mb-1">GAS Web App URL</label>
+                    <input id="gasUrl" class="w-full border rounded px-3 py-2" placeholder="請貼上部署後的 GAS Web App URL（例如：https://script.google.com/macros/s/XXXX/exec）">
+                    <p class="text-xs text-gray-400 mt-1">部署時請選擇「任何人（包含匿名）」可存取。</p>
+                  </div>
+
+                  <div class="w-48">
+                    <label class="block text-sm font-medium mb-1">操作</label>
+                    <button id="submitBtn" class="w-full bg-green-600 text-white px-3 py-2 rounded">送出資料</button>
+                  </div>
+                </div>
+
+                <div id="msg" class="mt-4 text-sm"></div>
+              </div>
+            </div>
+
+            <script>
+              // 簡單的 DOM helper
+              const $ = (id) => document.getElementById(id);
+
+              // 使用 zippopotam.us API 的自動帶入範例
+              async function autoFillByPostal() {
+                const postal = $('postal').value.trim();
+                const country = $('country').value || 'TW';
+                const msgEl = $('msg');
+                if (!postal) { msgEl.innerText = '請先輸入郵遞區號。'; return; }
+
+                msgEl.innerText = '正在查詢地址...';
+                try {
+                  const url = `https://api.zippopotam.us/${country}/${encodeURIComponent(postal)}`;
+                  const res = await fetch(url);
+                  if (!res.ok) {
+                    msgEl.innerText = '查無資料，請改用其他郵遞區號或 API。';
+                    return;
+                  }
+                  const data = await res.json();
+                  // zippopotam 回傳的格式會有 places 陣列
+                  if (data.places && data.places.length > 0) {
+                    const place = data.places[0];
+                    // 組合地址（依不同國家可能需調整）
+                    const addressParts = [];
+                    if (place['place name']) addressParts.push(place['place name']);
+                    if (place['state']) addressParts.push(place['state']);
+                    const address = addressParts.join(', ');
+                    $('address').value = address;
+                    msgEl.innerText = '已自動帶入地址，請視情況調整。';
+                  } else {
+                    msgEl.innerText = 'API 回傳格式異常或無資料。';
+                  }
+                } catch (err) {
+                  msgEl.innerText = '查詢失敗：' + err.message;
+                }
+              }
+
+              // 綁定按鈕與輸入失焦事件
+              $('autoFillBtn').addEventListener('click', (e) => { e.preventDefault(); autoFillByPostal(); });
+              $('postal').addEventListener('blur', () => { /* 可在失焦時自動帶入 */ });
+
+              // 送出資料到 GAS
+              async function submitForm() {
+                const gasUrl = $('gasUrl').value.trim();
+                const msgEl = $('msg');
+                if (!gasUrl) { msgEl.innerText = '請先貼上 GAS Web App URL。'; return; }
+
+                const payload = {
+                  name: $('name').value.trim(),
+                  phone: $('phone').value.trim(),
+                  idno: $('idno').value.trim(),
+                  company: $('company').value.trim(),
+                  companyTax: $('companyTax').value.trim(),
+                  postal: $('postal').value.trim(),
+                  address: $('address').value.trim(),
+                };
+
+                msgEl.innerText = '正在傳送資料...';
+                try {
+                  const res = await fetch(gasUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
+                  });
+                  const text = await res.text();
+                  let json = null;
+                  try { json = JSON.parse(text); } catch (e) { /* ignore */ }
+                  if (res.ok) {
+                    msgEl.innerText = '送出成功！伺服器回應：' + (json ? JSON.stringify(json) : text);
+                  } else {
+                    msgEl.innerText = '送出失敗：' + (json ? JSON.stringify(json) : text);
+                  }
+                } catch (err) {
+                  msgEl.innerText = '傳送失敗，請檢查網路或 GAS 部署設定。錯誤：' + err.message;
+                }
+              }
+
+              $('submitBtn').addEventListener('click', (e) => { e.preventDefault(); submitForm(); });
+            </script>

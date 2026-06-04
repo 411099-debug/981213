@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>卡片管理</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app admin-page">
+    <header>
+      <h1>卡片管理</h1>
+      <a class="admin-link" href="index.html">回到卡片頁</a>
+    </header>
+    <main>
+      <div class="admin-grid">
+        <section class="card-list">
+          <h2>單字列表</h2>
+          <ul id="cardList"></ul>
+          <button id="createNew">新增單字</button>
+        </section>
+
+        <section class="card-editor">
+          <h2>編輯內容</h2>
+          <form id="editForm">
+            <label>英文單字<input name="word" required></label>
+            <label>詞性<input name="pos"></label>
+            <label>中文解釋<textarea name="meaning" rows="3"></textarea></label>
+            <label>例句<textarea name="example" rows="2"></textarea></label>
+            <label>字根分析<textarea name="root" rows="2"></textarea></label>
+            <div class="form-actions">
+              <button type="submit">儲存變更</button>
+              <button type="button" id="deleteButton">刪除</button>
+            </div>
+          </form>
+          <div id="message" class="message"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="manage.js" defer></script>
+</body>
+</html>

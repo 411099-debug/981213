@@ -34,3 +34,105 @@ header h1 { margin:0; font-size:20px; }
 .root { font-size:13px; color:#555; }
 
 @media (max-width:420px){ .card{ width:320px; height:200px; } .word{ font-size:30px; } }
+
+/* 管理頁面樣式 */
+.admin-page header .header-row,
+.admin-page header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.admin-link {
+  color: #2563eb;
+  text-decoration: none;
+  border: 1px solid #cbd5e1;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 20px;
+}
+
+.card-list, .card-editor {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(12,20,40,0.08);
+  padding: 20px;
+}
+
+.card-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px 0;
+}
+
+.card-list li {
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.card-list li:hover,
+.card-list li.active {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+}
+
+.card-editor label {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+.card-editor input,
+.card-editor textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d2d6dc;
+  border-radius: 10px;
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-start;
+  gap: 12px;
+  align-items: center;
+}
+
+.form-actions button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.form-actions button[type="submit"] {
+  background: #2563eb;
+  color: white;
+}
+
+#deleteButton {
+  background: #ef4444;
+  color: white;
+}
+
+.message {
+  margin-top: 14px;
+  min-height: 24px;
+}
+
+.message.success { color: #166534; }
+.message.error { color: #991b1b; }
+
+@media (max-width: 860px) {
+  .admin-grid { grid-template-columns: 1fr; }
+}
